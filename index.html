@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="The Breaking Bad Universe Encyclopedia — Characters, Seasons, Science, Chat, and Quiz.">
+    <title>Breaking Bad Universe Encyclopedia</title>
+    <link rel="icon" href="images/logo.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Courier+Prime:wght@400;700&family=Roboto+Mono:ital,wght@0,300;0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Overlays -->
+    <div class="film-grain"></div>
+    <div class="graph-grid"></div>
+    <div id="smoke-canvas"></div>
+
+    <!-- Modal -->
+    <div id="modal-overlay" class="modal-overlay">
+        <div class="modal-container">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <main class="page-wrapper">
+
+        <!-- ═══════ HERO ═══════ -->
+        <section class="hero">
+            <div class="hero-logo">
+                <img src="images/logo.png" alt="Breaking Bad Logo" class="logo-img">
+            </div>
+            <h1 class="hero-title">
+                <span class="el-box"><span class="el-num">35</span><span class="el-sym">Br</span></span>eaking
+                <span class="el-box"><span class="el-num">56</span><span class="el-sym">Ba</span></span>d
+            </h1>
+            <p class="hero-subtitle">THE UNOFFICIAL UNIVERSE ENCYCLOPEDIA</p>
+            <div class="hero-line"></div>
+            <p class="hero-tagline">"I am the one who knocks."</p>
+        </section>
+
+        <!-- ═══════ PERIODIC TABLE NAV ═══════ -->
+        <section class="section-periodic">
+            <h2 class="section-heading"><span class="el-box sm"><span class="el-num">9</span><span
+                        class="el-sym">Na</span></span>vigate the <span class="el-box sm"><span
+                        class="el-num">92</span><span class="el-sym">Un</span></span>iverse</h2>
+            <p class="section-desc">Select an element to explore.</p>
+            <div class="periodic-table">
+                <div class="el ghost"><span class="el-n">1</span><span class="el-s">H</span><span
+                        class="el-name">Hydrogen</span></div>
+                <div class="el ghost"><span class="el-n">3</span><span class="el-s">Li</span><span
+                        class="el-name">Lithium</span></div>
+                <div class="el ghost"><span class="el-n">11</span><span class="el-s">Na</span><span
+                        class="el-name">Sodium</span></div>
+                <div class="el ghost"><span class="el-n">19</span><span class="el-s">K</span><span
+                        class="el-name">Potassium</span></div>
+                <div class="el ghost"><span class="el-n">37</span><span class="el-s">Rb</span><span
+                        class="el-name">Rubidium</span></div>
+                <div class="el ghost"><span class="el-n">55</span><span class="el-s">Cs</span><span
+                        class="el-name">Cesium</span></div>
+                <div class="el ghost"><span class="el-n">87</span><span class="el-s">Fr</span><span
+                        class="el-name">Francium</span></div>
+
+                <a href="#characters" class="el active-el wa" style="grid-column:1;grid-row:2;">
+                    <span class="el-n">74</span><span class="el-s">Wa</span><span class="el-name">Characters</span><span
+                        class="el-cat">Explore →</span>
+                    <div class="el-bg-img" style="background-image:url('images/heisenberg.jpg');"></div>
+                </a>
+                <div class="el ghost" style="grid-column:2;grid-row:2;"><span class="el-n">4</span><span
+                        class="el-s">Be</span><span class="el-name">Beryllium</span></div>
+                <a href="#seasons" class="el active-el se" style="grid-column:3;grid-row:2;">
+                    <span class="el-n">34</span><span class="el-s">Se</span><span class="el-name">Seasons</span><span
+                        class="el-cat">Explore →</span>
+                    <div class="el-bg-img" style="background-image:url('images/season 5.jpg');"></div>
+                </a>
+                <div class="el ghost" style="grid-column:4;grid-row:2;"><span class="el-n">12</span><span
+                        class="el-s">Mg</span><span class="el-name">Magnesium</span></div>
+                <a href="#science" class="el active-el me" style="grid-column:5;grid-row:2;">
+                    <span class="el-n">15</span><span class="el-s">Me</span><span class="el-name">The
+                        Science</span><span class="el-cat">Explore →</span>
+                    <div class="el-bg-img" style="background-image:url('images/walter white.jpg');"></div>
+                </a>
+                <div class="el ghost" style="grid-column:6;grid-row:2;"><span class="el-n">20</span><span
+                        class="el-s">Ca</span><span class="el-name">Calcium</span></div>
+                <a href="#chatbot" class="el active-el ch" style="grid-column:7;grid-row:2;">
+                    <span class="el-n">83</span><span class="el-s">Ch</span><span class="el-name">Chatbot</span><span
+                        class="el-cat">Ask →</span>
+                    <div class="el-bg-img" style="background-image:url('images/saul.jpg');"></div>
+                </a>
+
+                <div class="el ghost" style="grid-column:1;grid-row:3;"><span class="el-n">5</span><span
+                        class="el-s">B</span><span class="el-name">Boron</span></div>
+                <div class="el ghost" style="grid-column:2;grid-row:3;"><span class="el-n">13</span><span
+                        class="el-s">Al</span><span class="el-name">Aluminium</span></div>
+                <a href="#quiz" class="el active-el qu" style="grid-column:3;grid-row:3;">
+                    <span class="el-n">10</span><span class="el-s">Qu</span><span class="el-name">Quiz</span><span
+                        class="el-cat">Test →</span>
+                    <div class="el-bg-img" style="background-image:url('images/gus.jpg');"></div>
+                </a>
+                <div class="el ghost" style="grid-column:4;grid-row:3;"><span class="el-n">49</span><span
+                        class="el-s">In</span><span class="el-name">Indium</span></div>
+                <div class="el ghost" style="grid-column:5;grid-row:3;"><span class="el-n">81</span><span
+                        class="el-s">Tl</span><span class="el-name">Thallium</span></div>
+                <div class="el ghost" style="grid-column:6;grid-row:3;"><span class="el-n">113</span><span
+                        class="el-s">Nh</span><span class="el-name">Nihonium</span></div>
+                <div class="el ghost" style="grid-column:7;grid-row:3;"><span class="el-n">6</span><span
+                        class="el-s">C</span><span class="el-name">Carbon</span></div>
+            </div>
+        </section>
+
+        <!-- ═══════ CHARACTERS ═══════ -->
+        <section class="section-characters" id="characters">
+            <h2 class="section-heading"><span class="el-box sm"><span class="el-num">27</span><span
+                        class="el-sym">Ch</span></span>aracters</h2>
+            <p class="section-desc">Click a card to see their full story.</p>
+            <div class="characters-grid">
+                <div class="char-card" data-key="walter-white">
+                    <div class="char-img-wrap"><img src="images/walter white.jpg" alt="Walter White" loading="lazy">
+                        <div class="char-overlay"><span class="char-element"><span class="el-box xs"><span
+                                        class="el-num">74</span><span class="el-sym">W</span></span></span></div>
+                    </div>
+                    <div class="char-info">
+                        <h3>Walter White</h3>
+                        <p class="char-alias">"Heisenberg"</p>
+                        <p class="char-role">Chemistry Teacher → Drug Kingpin</p>
+                    </div>
+                </div>
+                <div class="char-card" data-key="jesse-pinkman">
+                    <div class="char-img-wrap"><img src="images/jessie pinkman.jpg" alt="Jesse Pinkman" loading="lazy">
+                        <div class="char-overlay"><span class="char-element"><span class="el-box xs"><span
+                                        class="el-num">11</span><span class="el-sym">Je</span></span></span></div>
+                    </div>
+                    <div class="char-info">
+                        <h3>Jesse Pinkman</h3>
+                        <p class="char-alias">"Cap'n Cook"</p>
+                        <p class="char-role">Meth Cook — Walt's Partner</p>
+                    </div>
+                </div>
+                <div class="char-card" data-key="heisenberg">
+                    <div class="char-img-wrap"><img src="images/heisenberg.jpg" alt="Heisenberg" loading="lazy">
+                        <div class="char-overlay"><span class="char-element"><span class="el-box xs"><span
+                                        class="el-num">2</span><span class="el-sym">He</span></span></span></div>
+                    </div>
+                    <div class="char-info">
+                        <h3>Heisenberg</h3>
+                        <p class="char-alias">"Say My Name"</p>
+                        <p class="char-role">The Alter Ego</p>
+                    </div>
+                </div>
+                <div class="char-card" data-key="gus">
+                    <div class="char-img-wrap"><img src="images/gus.jpg" alt="Gus Fring" loading="lazy">
+                        <div class="char-overlay"><span class="char-element"><span class="el-box xs"><span
+                                        class="el-num">31</span><span class="el-sym">Ga</span></span></span></div>
+                    </div>
+                    <div class="char-info">
+                        <h3>Gustavo Fring</h3>
+                        <p class="char-alias">"Los Pollos Hermanos"</p>
+                        <p class="char-role">Restaurateur → Drug Lord</p>
+                    </div>
+                </div>
+                <div class="char-card" data-key="hank">
+                    <div class="char-img-wrap"><img src="images/hank.jpg" alt="Hank Schrader" loading="lazy">
+                        <div class="char-overlay"><span class="char-element"><span class="el-box xs"><span
+                                        class="el-num">72</span><span class="el-sym">Hf</span></span></span></div>
+                    </div>
+                    <div class="char-info">
+                        <h3>Hank Schrader</h3>
+                        <p class="char-alias">"ASAC Schrader"</p>
+                        <p class="char-role">DEA Agent</p>
+                    </div>
+                </div>
+                <div class="char-card" data-key="saul">
+                    <div class="char-img-wrap"><img src="images/saul.jpg" alt="Saul Goodman" loading="lazy">
+                        <div class="char-overlay"><span class="char-element"><span class="el-box xs"><span
+                                        class="el-num">16</span><span class="el-sym">S</span></span></span></div>
+                    </div>
+                    <div class="char-info">
+                        <h3>Saul Goodman</h3>
+                        <p class="char-alias">"Better Call Saul!"</p>
+                        <p class="char-role">Criminal Lawyer</p>
+                    </div>
+                </div>
+                <div class="char-card" data-key="mike">
+                    <div class="char-img-wrap"><img src="images/mike.jpg" alt="Mike Ehrmantraut" loading="lazy">
+                        <div class="char-overlay"><span class="char-element"><span class="el-box xs"><span
+                                        class="el-num">42</span><span class="el-sym">Mo</span></span></span></div>
+                    </div>
+                    <div class="char-info">
+                        <h3>Mike Ehrmantraut</h3>
+                        <p class="char-alias">"The Cleaner"</p>
+                        <p class="char-role">Fixer / Hitman</p>
+                    </div>
+                </div>
+                <div class="char-card" data-key="skyler">
+                    <div class="char-img-wrap"><img src="images/skyler white.webp" alt="Skyler White" loading="lazy">
+                        <div class="char-overlay"><span class="char-element"><span class="el-box xs"><span
+                                        class="el-num">38</span><span class="el-sym">Sr</span></span></span></div>
+                    </div>
+                    <div class="char-info">
+                        <h3>Skyler White</h3>
+                        <p class="char-alias">"Mrs. White"</p>
+                        <p class="char-role">Walt's Wife</p>
+                    </div>
+                </div>
+                <div class="char-card" data-key="tuco">
+                    <div class="char-img-wrap"><img src="images/tuco.jpg" alt="Tuco Salamanca" loading="lazy">
+                        <div class="char-overlay"><span class="char-element"><span class="el-box xs"><span
+                                        class="el-num">22</span><span class="el-sym">Ti</span></span></span></div>
+                    </div>
+                    <div class="char-info">
+                        <h3>Tuco Salamanca</h3>
+                        <p class="char-alias">"Tight! Tight!"</p>
+                        <p class="char-role">Cartel Distributor</p>
+                    </div>
+                </div>
+                <div class="char-card" data-key="hector">
+                    <div class="char-img-wrap"><img src="images/hector salamomca.jpg" alt="Hector Salamanca"
+                            loading="lazy">
+                        <div class="char-overlay"><span class="char-element"><span class="el-box xs"><span
+                                        class="el-num">99</span><span class="el-sym">Es</span></span></span></div>
+                    </div>
+                    <div class="char-info">
+                        <h3>Hector Salamanca</h3>
+                        <p class="char-alias">"Ding Ding Ding"</p>
+                        <p class="char-role">Cartel Boss (Retired)</p>
+                    </div>
+                </div>
+                <div class="char-card" data-key="jane">
+                    <div class="char-img-wrap"><img src="images/jane.jpg" alt="Jane Margolis" loading="lazy">
+                        <div class="char-overlay"><span class="char-element"><span class="el-box xs"><span
+                                        class="el-num">53</span><span class="el-sym">I</span></span></span></div>
+                    </div>
+                    <div class="char-info">
+                        <h3>Jane Margolis</h3>
+                        <p class="char-alias">"Jesse's Love"</p>
+                        <p class="char-role">Artist / Recovering Addict</p>
+                    </div>
+                </div>
+                <div class="char-card" data-key="todd">
+                    <div class="char-img-wrap"><img src="images/todd.jpg" alt="Todd Alquist" loading="lazy">
+                        <div class="char-overlay"><span class="char-element"><span class="el-box xs"><span
+                                        class="el-num">90</span><span class="el-sym">Th</span></span></span></div>
+                    </div>
+                    <div class="char-info">
+                        <h3>Todd Alquist</h3>
+                        <p class="char-alias">"Meth Damon"</p>
+                        <p class="char-role">Jack's Nephew</p>
+                    </div>
+                </div>
+                <div class="char-card" data-key="marie">
+                    <div class="char-img-wrap"><img src="images/marie.jpg" alt="Marie Schrader" loading="lazy">
+                        <div class="char-overlay"><span class="char-element"><span class="el-box xs"><span
+                                        class="el-num">12</span><span class="el-sym">Mg</span></span></span></div>
+                    </div>
+                    <div class="char-info">
+                        <h3>Marie Schrader</h3>
+                        <p class="char-alias">"The Purple One"</p>
+                        <p class="char-role">Hank's Wife</p>
+                    </div>
+                </div>
+                <div class="char-card" data-key="flynn">
+                    <div class="char-img-wrap"><img src="images/flynn.jpg" alt="Walter White Jr." loading="lazy">
+                        <div class="char-overlay"><span class="char-element"><span class="el-box xs"><span
+                                        class="el-num">9</span><span class="el-sym">F</span></span></span></div>
+                    </div>
+                    <div class="char-info">
+                        <h3>Flynn White</h3>
+                        <p class="char-alias">"Walter Jr."</p>
+                        <p class="char-role">Walt's Son</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════ DEADLY DUO ═══════ -->
+        <section class="section-duo" id="deadly-duo">
+            <h2 class="section-heading"><span class="el-box sm"><span class="el-num">2</span><span
+                        class="el-sym">Du</span></span>The Deadly Duo</h2>
+            <p class="section-desc">"Yeah Mr. White! Yeah science!" — The most iconic partnership in television history.
+            </p>
+            <div class="duo-showcase">
+                <div class="duo-image-stack">
+                    <img src="images/walt and jessie duo.jpg" alt="Walt and Jesse" class="duo-img-main" loading="lazy">
+                    <img src="images/jessie and heisenberg due.jpg" alt="Heisenberg and Jesse" class="duo-img-secondary"
+                        loading="lazy">
+                </div>
+                <div class="duo-content">
+                    <div class="duo-elements">
+                        <span class="el-box md"><span class="el-num">74</span><span class="el-sym">W</span></span>
+                        <span class="duo-plus">+</span>
+                        <span class="el-box md"><span class="el-num">11</span><span class="el-sym">Je</span></span>
+                        <span class="duo-equals">=</span>
+                        <span class="duo-result">💀 99.1% Pure</span>
+                    </div>
+                    <h3 class="duo-title">Walter White &amp; Jesse Pinkman</h3>
+                    <p class="duo-text">What began as a desperate chemistry teacher blackmailing his former student into
+                        cooking meth evolved into one of TV's most complex relationships. Walter White and Jesse Pinkman
+                        are bound by their volatile partnership — part father-son, part master-apprentice, part mutual
+                        destruction.</p>
+                    <p class="duo-text">Walt sees in Jesse the loyal soldier he needs; Jesse sees in Walt the father
+                        figure he never had. But their bond is toxic: Walt manipulates, poisons, and betrays Jesse at
+                        every turn, while Jesse's moral compass constantly threatens to expose Walt's empire. Their
+                        relationship is the beating heart of Breaking Bad — from their first cook in the RV to Jesse's
+                        final, tearful escape.</p>
+                    <div class="duo-timeline">
+                        <div class="duo-moment"><span class="duo-dot"></span>The RV — Where it all began</div>
+                        <div class="duo-moment"><span class="duo-dot"></span>"Run." — Walt saves Jesse from the dealers
+                        </div>
+                        <div class="duo-moment"><span class="duo-dot"></span>Jesse discovers Walt poisoned Brock</div>
+                        <div class="duo-moment"><span class="duo-dot"></span>Walt gives Jesse up to Jack's gang</div>
+                        <div class="duo-moment"><span class="duo-dot"></span>Walt returns to free Jesse — Felina</div>
+                        <div class="duo-moment"><span class="duo-dot"></span>The final nod — goodbye forever</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════ SEASONS ═══════ -->
+        <section class="section-seasons" id="seasons">
+            <h2 class="section-heading"><span class="el-box sm"><span class="el-num">34</span><span
+                        class="el-sym">Se</span></span>asons — Lab Notes</h2>
+            <p class="section-desc">Click a batch to view all episodes with IMDB ratings.</p>
+            <div class="seasons-grid">
+                <div class="season-card" data-season="1">
+                    <div class="season-img-wrap"><img src="images/season 1.jpg" alt="Season 1" loading="lazy">
+                        <div class="season-overlay"><span class="batch-label">BATCH 01</span><span
+                                class="purity">PURITY: 86%</span></div>
+                    </div>
+                    <div class="season-info">
+                        <h3>Season 1</h3>
+                        <p class="season-meta">7 Episodes · 2008</p>
+                        <p class="season-tagline">"The Catalyst"</p>
+                        <div class="purity-bar">
+                            <div class="purity-fill" style="width:86%;"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="season-card" data-season="2">
+                    <div class="season-img-wrap"><img src="images/season 2.jpg" alt="Season 2" loading="lazy">
+                        <div class="season-overlay"><span class="batch-label">BATCH 02</span><span
+                                class="purity">PURITY: 89%</span></div>
+                    </div>
+                    <div class="season-info">
+                        <h3>Season 2</h3>
+                        <p class="season-meta">13 Episodes · 2009</p>
+                        <p class="season-tagline">"The Escalation"</p>
+                        <div class="purity-bar">
+                            <div class="purity-fill" style="width:89%;"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="season-card" data-season="3">
+                    <div class="season-img-wrap"><img src="images/season 3.jpg" alt="Season 3" loading="lazy">
+                        <div class="season-overlay"><span class="batch-label">BATCH 03</span><span
+                                class="purity">PURITY: 92%</span></div>
+                    </div>
+                    <div class="season-info">
+                        <h3>Season 3</h3>
+                        <p class="season-meta">13 Episodes · 2010</p>
+                        <p class="season-tagline">"The Empire Business"</p>
+                        <div class="purity-bar">
+                            <div class="purity-fill" style="width:92%;"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="season-card" data-season="4">
+                    <div class="season-img-wrap"><img src="images/season 4.avif" alt="Season 4" loading="lazy">
+                        <div class="season-overlay"><span class="batch-label">BATCH 04</span><span
+                                class="purity">PURITY: 96%</span></div>
+                    </div>
+                    <div class="season-info">
+                        <h3>Season 4</h3>
+                        <p class="season-meta">13 Episodes · 2011</p>
+                        <p class="season-tagline">"Face Off"</p>
+                        <div class="purity-bar">
+                            <div class="purity-fill" style="width:96%;"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="season-card" data-season="5">
+                    <div class="season-img-wrap"><img src="images/season 5.jpg" alt="Season 5" loading="lazy">
+                        <div class="season-overlay"><span class="batch-label">BATCH 05</span><span
+                                class="purity">PURITY: 99.1%</span></div>
+                    </div>
+                    <div class="season-info">
+                        <h3>Season 5</h3>
+                        <p class="season-meta">16 Episodes · 2012-2013</p>
+                        <p class="season-tagline">"Felina"</p>
+                        <div class="purity-bar">
+                            <div class="purity-fill crystal" style="width:99%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════ SCIENCE ═══════ -->
+        <section class="section-science" id="science">
+            <h2 class="section-heading"><span class="el-box sm"><span class="el-num">15</span><span
+                        class="el-sym">Sc</span></span>ience of Breaking Bad</h2>
+            <p class="section-desc">The chemistry behind Heisenberg's empire — what's real and what's Hollywood.</p>
+            <div id="science-grid" class="science-grid"></div>
+        </section>
+
+        <!-- ═══════ FAMILY BANNER ═══════ -->
+        <section class="family-banner">
+            <img src="images/walts family photo.webp" alt="The White Family" loading="lazy">
+            <div class="family-text">
+                <p>"We're a family."</p>
+            </div>
+        </section>
+
+        <!-- ═══════ CHATBOT ═══════ -->
+        <section class="section-chatbot" id="chatbot">
+            <h2 class="section-heading"><span class="el-box sm"><span class="el-num">83</span><span
+                        class="el-sym">As</span></span>k Heisenberg</h2>
+            <p class="section-desc">Got questions about the Breaking Bad universe? Ask away.</p>
+            <div class="chat-container">
+                <div class="chat-header">
+                    <div class="chat-avatar">He</div>
+                    <div><strong>Heisenberg Bot</strong><span class="chat-status">● Online</span></div>
+                </div>
+                <div id="chat-messages" class="chat-messages"></div>
+                <div class="chat-input-area">
+                    <input type="text" id="chat-input" placeholder="Ask about characters, plot, science..."
+                        autocomplete="off">
+                    <button id="chat-send">Send</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════ QUIZ ═══════ -->
+        <section class="section-quiz" id="quiz">
+            <h2 class="section-heading"><span class="el-box sm"><span class="el-num">10</span><span
+                        class="el-sym">Qu</span></span>iz — Test Your Purity</h2>
+            <p class="section-desc">10 random questions. How well do you know the Breaking Bad universe?</p>
+            <div class="quiz-container">
+                <button id="quiz-start" class="quiz-start-btn" onclick="startQuiz()">Start the Cook</button>
+                <div id="quiz-area"></div>
+            </div>
+        </section>
+
+        <!-- ═══════ FOOTER ═══════ -->
+        <footer class="site-footer">
+            <div class="footer-logo">
+                <span class="el-box sm"><span class="el-num">35</span><span class="el-sym">Br</span></span>
+                <span class="el-box sm"><span class="el-num">56</span><span class="el-sym">Ba</span></span>
+            </div>
+            <p class="footer-quote">"Respect the chemistry."</p>
+            <p class="footer-copy">Breaking Bad Universe Encyclopedia &copy; 2026 &mdash; A Fan Project. All rights
+                belong to AMC &amp; Vince Gilligan.</p>
+        </footer>
+    </main>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
